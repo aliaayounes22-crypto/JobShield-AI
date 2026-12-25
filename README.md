@@ -36,7 +36,7 @@ python app.py
 
 Enter your own Gemini API key at the hidden prompt, or set `GEMINI_API_KEY` in your private environment. Open http://127.0.0.1:8765/ if the browser does not open automatically. Keep the terminal running; press Ctrl+C to stop. The API key stays on the server side. Use only synthetic or redacted messages.
 
-Try the three built-in examples, then open **Evaluation** to view the saved benchmark results. The interface is English and supports Arabic/English input and report text. This is a local demo; it is not publicly hosted.
+Try the three built-in examples, then open **Evaluation** to view the saved benchmark results. The interface is English and supports Arabic/English input and report text. The local version runs on your own computer. A separate password-protected cloud demo can be deployed using the [Render configuration and guide](docs/deployment.md); live hosted verification is pending.
 
 ## Evaluation and reliability
 
@@ -91,6 +91,7 @@ Unit tests cover the baseline and structured LLM output validation. The owner al
 ## Repository map
 
 - `app.py`, `web/`: local UI and HTTP server
+- `hosted_app.py`, `render.yaml`: optional password-protected hosted demo
 - `agent.py`: deterministic Python baseline and validation
 - `llm_agent.py`: frozen Gemini extraction agent
 - `data/dev.csv`, `JobShield_Holdout_v02_1.csv`: fixed synthetic datasets

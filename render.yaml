@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jobshield-ai
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python -m pip install -r requirements_hosted.txt
+    startCommand: 'gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 90 "hosted_app:from_env()"'
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEMO_ACCESS_CODE
+        generateValue: true
