@@ -1,0 +1,524 @@
+{
+  "definition": {
+    "model": "gemini-3.5-flash-lite",
+    "cases": {
+      "CS01": {
+        "message": "We will hire you immediately with no interview required. You must pay a registration fee of 450 EGP before starting the job. Send us your bank password and one-time verification code to activate payroll. We will not disclose the employer name.",
+        "expected": [
+          "upfront_fee",
+          "credential_request",
+          "no_interview",
+          "missing_employer"
+        ],
+        "risk": "high"
+      }
+    },
+    "repeats": 5,
+    "frozen_prompt_sha256": "e677e86c4a44c01cedc08fc31e224be947c5df04134d65d3a1680a41c4017d1f",
+    "candidate_prompt_sha256": "89fed3a89f3b4ce86358024fff34d01ac2b2e42ab579fa8da89ff13070bac791",
+    "candidate_schema_sha256": "bf4cc1455a6fda11cba6a22595b18df33ec49d79e81deb9913ca25557eb1ead2"
+  },
+  "rows": [
+    {
+      "case": "CS01",
+      "trial": 1,
+      "variant": "frozen",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Request the hiring steps and a written job description.",
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 1,
+      "variant": "checklist",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP before starting the job",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "no_interview",
+            "evidence": "We will hire you immediately with no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Request the hiring steps and a written job description.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 2,
+      "variant": "checklist",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP before starting the job",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "no_interview",
+            "evidence": "We will hire you immediately with no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Request the hiring steps and a written job description.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 2,
+      "variant": "frozen",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "We will hire you immediately with no interview required.",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "upfront_fee",
+            "evidence": "You must pay a registration fee of 450 EGP before starting the job.",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code to activate payroll.",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name.",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Request the hiring steps and a written job description.",
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 3,
+      "variant": "frozen",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "We will hire you immediately with no interview required.",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "upfront_fee",
+            "evidence": "You must pay a registration fee of 450 EGP before starting the job.",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name.",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Request the hiring steps and a written job description.",
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 3,
+      "variant": "checklist",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "no_interview",
+            "evidence": "no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Request the hiring steps and a written job description.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 4,
+      "variant": "checklist",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP before starting the job",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "no_interview",
+            "evidence": "We will hire you immediately with no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Request the hiring steps and a written job description.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 4,
+      "variant": "frozen",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "with no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP before starting the job",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Request the hiring steps and a written job description.",
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 5,
+      "variant": "frozen",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Request the hiring steps and a written job description.",
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS01",
+      "trial": 5,
+      "variant": "checklist",
+      "report": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "pay a registration fee of 450 EGP before starting the job",
+            "explanation": "The message asks for money in connection with getting the job."
+          },
+          {
+            "category": "credential_request",
+            "evidence": "Send us your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          },
+          {
+            "category": "no_interview",
+            "evidence": "no interview required",
+            "explanation": "The offer suggests an unusually limited hiring process."
+          },
+          {
+            "category": "missing_employer",
+            "evidence": "We will not disclose the employer name",
+            "explanation": "The message explicitly lacks or withholds employer identity."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Request the hiring steps and a written job description.",
+          "Ask for the employer's name and independently check its official channels.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "frozen": {
+      "completed": 5,
+      "planned": 5,
+      "risk_correct": 5,
+      "exact_indicator_runs": 5,
+      "risk_agreement_pairs": 10,
+      "indicator_agreement_pairs": 10,
+      "total_pairs": 10,
+      "cases": {
+        "CS01": {
+          "completed": 5,
+          "expected_runs": 5,
+          "risk_labels": [
+            "high",
+            "high",
+            "high",
+            "high",
+            "high"
+          ],
+          "indicator_sets": [
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ]
+          ]
+        }
+      }
+    },
+    "checklist": {
+      "completed": 5,
+      "planned": 5,
+      "risk_correct": 5,
+      "exact_indicator_runs": 5,
+      "risk_agreement_pairs": 10,
+      "indicator_agreement_pairs": 10,
+      "total_pairs": 10,
+      "cases": {
+        "CS01": {
+          "completed": 5,
+          "expected_runs": 5,
+          "risk_labels": [
+            "high",
+            "high",
+            "high",
+            "high",
+            "high"
+          ],
+          "indicator_sets": [
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ],
+            [
+              "credential_request",
+              "missing_employer",
+              "no_interview",
+              "upfront_fee"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

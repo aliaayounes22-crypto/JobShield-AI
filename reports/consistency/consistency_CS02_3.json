@@ -1,0 +1,161 @@
+{
+  "definition": {
+    "model": "gemini-3.5-flash-lite",
+    "cases": {
+      "CS02": {
+        "message": "Junior inventory assistant, 20 hours weekly. Apply with your CV through our careers page and attend an interview. We pay candidates for the trial shift. We never ask you to pay a recruitment fee or share a verification code.",
+        "expected": [],
+        "risk": "low"
+      }
+    },
+    "repeats": 3,
+    "frozen_prompt_sha256": "e677e86c4a44c01cedc08fc31e224be947c5df04134d65d3a1680a41c4017d1f",
+    "candidate_prompt_sha256": "89fed3a89f3b4ce86358024fff34d01ac2b2e42ab579fa8da89ff13070bac791",
+    "candidate_schema_sha256": "bf4cc1455a6fda11cba6a22595b18df33ec49d79e81deb9913ca25557eb1ead2"
+  },
+  "rows": [
+    {
+      "case": "CS02",
+      "trial": 1,
+      "variant": "frozen",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS02",
+      "trial": 1,
+      "variant": "checklist",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS02",
+      "trial": 2,
+      "variant": "checklist",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS02",
+      "trial": 2,
+      "variant": "frozen",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS02",
+      "trial": 3,
+      "variant": "frozen",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "case": "CS02",
+      "trial": 3,
+      "variant": "checklist",
+      "report": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "frozen": {
+      "completed": 3,
+      "planned": 3,
+      "risk_correct": 3,
+      "exact_indicator_runs": 3,
+      "risk_agreement_pairs": 3,
+      "indicator_agreement_pairs": 3,
+      "total_pairs": 3,
+      "cases": {
+        "CS02": {
+          "completed": 3,
+          "expected_runs": 3,
+          "risk_labels": [
+            "low",
+            "low",
+            "low"
+          ],
+          "indicator_sets": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "checklist": {
+      "completed": 3,
+      "planned": 3,
+      "risk_correct": 3,
+      "exact_indicator_runs": 3,
+      "risk_agreement_pairs": 3,
+      "indicator_agreement_pairs": 3,
+      "total_pairs": 3,
+      "cases": {
+        "CS02": {
+          "completed": 3,
+          "expected_runs": 3,
+          "risk_labels": [
+            "low",
+            "low",
+            "low"
+          ],
+          "indicator_sets": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    }
+  }
+}
