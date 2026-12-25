@@ -6,3 +6,18 @@
 @media(max-width:1170px){.shell{grid-template-columns:208px minmax(0,1fr)}.sidebar{padding:24px 12px}.brand strong{font-size:16px}.main{padding-inline:24px}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,.96fr)}.panel{padding:20px}.hero{padding:28px}.hero-shapes{right:-35px}}
 @media(max-width:860px){.shell{display:block}.sidebar{height:auto;position:static;padding:15px 18px 12px}.brand{margin:0 0 13px}.sidebar nav{display:flex;gap:5px;overflow:auto}.nav{padding:8px 12px;font-size:12px}.nav-symbol{font-size:17px;min-width:16px}.sidebar-bottom{display:none}.main{padding-inline:20px}.topbar{height:52px;margin-bottom:18px}.hero{min-height:145px;padding:24px}.hero-content{max-width:85%}.hero-shapes{width:200px;height:200px;right:-65px}.hero-mark{display:none}.workspace{grid-template-columns:1fr}.report{min-height:360px}.evaluation-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:110px 1fr 40px}.metric-card strong{font-size:30px}}
 @media(max-width:480px){.main{padding-inline:13px}.panel{padding:17px}.hero{padding:20px;min-height:155px}.hero-content{max-width:100%}.hero-shapes{opacity:.25}.hero h1{font-size:32px}.hero p{font-size:14px}.breadcrumb{font-size:12px}.local-label{font-size:10px}.samples{gap:5px}.samples>span{width:100%}.nav{font-size:11px;padding:7px 9px}.report{min-height:300px}.empty-report{padding:20px 5px}}
+
+/* Explainable risk and curated source links; no change to classification. */
+.decision-basis{margin:10px 0 0;color:#435b60;font-size:13px;line-height:1.55}
+.indicator-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.severity-label{border-radius:20px;padding:3px 8px;font-size:10px;font-weight:650;white-space:nowrap;text-transform:capitalize}
+.severity-label.high{background:#fff2ef;color:#912e27}
+.severity-label.medium{background:#fff6e4;color:#805c0b}
+.source-panel{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+.source-heading{font-size:11px;font-weight:700;color:var(--accent)}
+.source-panel .source-note{font-size:12px;margin:4px 0 5px;color:#50666d}
+.source-links{display:grid;gap:4px}
+.source-link{color:#126f61;text-underline-offset:3px;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.source-link:hover{color:#0b4f44}
+.source-link:focus-visible{outline:3px solid #38a78a;outline-offset:3px;border-radius:2px}
+.source-disclaimer{font-size:11px;color:#65777c;margin:11px 1px 0}
