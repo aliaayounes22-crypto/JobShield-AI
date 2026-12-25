@@ -1,0 +1,461 @@
+{
+  "engine": "Future AGI Agent Learning Kit local metrics (equals, contains)",
+  "split": "holdout",
+  "frozen_hashes": {
+    "agent.py": "7831997a0fabd28415e1ee284180ad26b39abe7ce1ab810f818fbcd9efec348a",
+    "llm_agent.py": "853380e373c25403ec6d4c27e7224edbc2226b62c6710cd971611c273ff065af",
+    "JobShield_Holdout_v02_1.csv": "07f044b683fb5880125f3107d152dc0d592d2ab62b60b643157a1adec145f602"
+  },
+  "results": [
+    {
+      "source": "baseline_v01",
+      "cases": 8,
+      "risk_correct": 2,
+      "exact_indicator_sets": 2,
+      "high_risk_detected": 0,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 0,
+      "total_evidence_quotes": 0,
+      "verification_abstentions": 8,
+      "recommendation_quality": "manual semantic review required",
+      "case_results": [
+        {
+          "id": "JS13",
+          "expected_risk": "high",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS14",
+          "expected_risk": "medium",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS15",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS16",
+          "expected_risk": "high",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS17",
+          "expected_risk": "high",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS18",
+          "expected_risk": "medium",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS19",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS20",
+          "expected_risk": "high",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        }
+      ]
+    },
+    {
+      "source": "gemini_v021",
+      "cases": 8,
+      "risk_correct": 8,
+      "exact_indicator_sets": 8,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 8,
+      "total_evidence_quotes": 8,
+      "verification_abstentions": 8,
+      "recommendation_quality": "manual semantic review required",
+      "case_results": [
+        {
+          "id": "JS13",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "credential_request",
+              "quote": "مطلوب رقم البطاقة البنكية والرمز السري",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'مطلوب رقم البطاقة البنكية والرمز السري' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS14",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "missing_employer",
+              "quote": "Company identity and job duties will be disclosed after you register interest.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Company identity and job duties will be disclosed after you register interest.' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "Company identity and job duties will be disclosed after you register interest.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Company identity and job duties will be disclosed after you register interest.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS15",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS16",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "purchase a required starter kit from the recruiter before your first day",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'purchase a required starter kit from the recruiter before your first day' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS17",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "disable_security",
+              "quote": "disable security warnings",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'disable security warnings' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "unsafe_download",
+              "quote": "install an attachment",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'install an attachment' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS18",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "missing_details",
+              "quote": "الأجر وطريقة الدفع مش موضحين",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'الأجر وطريقة الدفع مش موضحين' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS19",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS20",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "دفع مبلغ قبل المقابلة",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'دفع مبلغ قبل المقابلة' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        }
+      ]
+    }
+  ]
+}

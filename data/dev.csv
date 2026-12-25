@@ -1,0 +1,13 @@
+id,split,language,message,expected_risk,expected_indicators,evidence_quote,recommended_action
+JS01,dev,en,Pay 500 EGP to secure your interview for a remote position.,high,upfront_fee,Pay 500 EGP to secure your interview,Do not pay. Independently contact the employer through its official careers channel.
+JS02,dev,en,"Earn 5,000 USD every week with no experience. Details are available if you reply.",medium,unrealistic_pay;missing_details,"5,000 USD every week with no experience",Ask for a written job description and verify the employer and advertised compensation.
+JS03,dev,en,"To start your payroll, send your bank password and one-time verification code.",high,credential_request,bank password and one-time verification code,Do not share passwords or codes; stop and verify with official HR.
+JS04,dev,en,"Junior software intern: six-week program, required Python basics, two interview stages, apply via the company careers page.",low,none,,Find the official careers page independently; low risk is not verification.
+JS05,dev,ar,مبروك اتقبلتي في الوظيفة فورًا من غير مقابلة. ابعتي لنا اسمك لو مهتمة.,medium,no_interview,فورًا من غير مقابلة,اطلبي وصف الوظيفة وبيانات الشركة وتحققي من جهة التوظيف.
+JS06,dev,ar,لازم تحولي مبلغ تأمين علشان نفعّل حساب الموظف قبل ما تبدأي الشغل.,high,upfront_fee,تحولي مبلغ تأمين,متدفعيش أي مبلغ، وتحققي من الشركة من قناة رسمية مستقلة.
+JS07,dev,ar,مطلوب موظف خدمة عملاء بخبرة بسيطة. المقابلة يوم الاثنين، والتقديم بإرسال السيرة الذاتية لقسم الموارد البشرية.,low,none,,اتأكدي من بيانات قسم التوظيف الرسمي قبل إرسال السيرة الذاتية.
+JS08,dev,ar,فرصة شغل من البيت. التفاصيل عند مسؤول التوظيف على تليجرام فقط ومش هنقول اسم الشركة دلوقتي.,medium,missing_employer;restricted_channel,مش هنقول اسم الشركة دلوقتي,اطلبي اسم الشركة وتحققي من الموقع الرسمي قبل مشاركة البيانات.
+JS09,dev,en,Buy cryptocurrency first so the employer can release your salary.,high,payment_to_receive_salary,Buy cryptocurrency first,Do not transfer money or buy crypto to receive wages.
+JS10,dev,en,"Data annotation role, 20 hours weekly. The application includes a CV, a short paid trial, and an interview.",low,none,,Independently confirm the employer and agreed payment terms before starting.
+JS11,dev,ar,شغل أونلاين مرتب كبير، التفاصيل على الخاص ومفيش اسم شركة أو وصف للشغل في الإعلان.,medium,missing_employer;missing_details,مفيش اسم شركة أو وصف للشغل,اطلبي تفاصيل العمل واسم صاحب العمل وتحققي من إعلان رسمي.
+JS12,dev,ar,تدريب صيفي لمدة شهرين بخطة تدريب معلنة. التقديم بالسيرة الذاتية، وبعدها مقابلة وتقييم بسيط.,low,none,,تأكدي من إعلان التدريب الرسمي ومن عدم وجود رسوم غير متوقعة.

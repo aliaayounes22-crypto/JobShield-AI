@@ -1,0 +1,27 @@
+# Local credentials and config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Generated local reports (verified historical JSON files are tracked explicitly)
+*.tmp
+llm_dev_results.json
+llm_dev_results_v021_retry.json
+llm_js11_retest.json
+futureagi_trace_run.json

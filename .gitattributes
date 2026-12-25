@@ -1,0 +1,6 @@
+# Preserve exact frozen bytes across operating systems.
+agent.py -text
+llm_agent.py -text
+JobShield_Holdout_v02_1.csv -text
+data/dev.csv -text
+*.json -text

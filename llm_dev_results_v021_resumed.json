@@ -1,0 +1,337 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "dev",
+  "case_filter": null,
+  "dataset_sha256": "a515bc7cf7d8787db89aba04523b72159cf8e043b406e1926f75c99e319eed94",
+  "cases": 12,
+  "completed": 12,
+  "complete": true,
+  "risk_correct": 12,
+  "high_risk_detected": 4,
+  "high_risk_total": 4,
+  "indicator_set_correct": 11,
+  "valid_evidence_quotes": 12,
+  "verification_abstentions": 12,
+  "recommendation_quality": "requires manual review",
+  "resume_history": [
+    {
+      "source": "llm_dev_results_v021_retry.json",
+      "reused_cases": 8,
+      "prior_errors": [
+        {
+          "id": "JS09",
+          "error": "Gemini API HTTP 503. Service temporarily unavailable."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "JS01",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "upfront_fee"
+      ],
+      "output": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "Pay 500 EGP to secure your interview",
+            "explanation": "The message asks for money in connection with getting the job."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS02",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "missing_details",
+        "unrealistic_pay"
+      ],
+      "output": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "unrealistic_pay",
+            "evidence": "Earn 5,000 USD every week with no experience",
+            "explanation": "The pay promise combined with minimal requirements needs verification."
+          },
+          {
+            "category": "missing_details",
+            "evidence": "Details are available if you reply.",
+            "explanation": "The message withholds material job details."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Ask for a written job description and independently verify compensation.",
+          "Ask for duties, requirements, compensation and official application steps.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS03",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "credential_request"
+      ],
+      "output": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "credential_request",
+            "evidence": "send your bank password and one-time verification code.",
+            "explanation": "The message appears to request sensitive authentication information."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS04",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [],
+      "output": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS05",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "no_interview"
+      ],
+      "output": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "من غير مقابلة",
+            "explanation": "العرض بيوحي إن إجراءات التوظيف محدودة بشكل غير معتاد."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي خطوات التوظيف ووصف الوظيفة مكتوب.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    },
+    {
+      "id": "JS06",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "upfront_fee"
+      ],
+      "output": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "تحولي مبلغ تأمين",
+            "explanation": "الرسالة بتطلب فلوس مرتبطة بالحصول على الوظيفة."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "متدفعيش رسوم التوظيف المطلوبة، واتأكدي من جهة العمل بشكل مستقل.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    },
+    {
+      "id": "JS07",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [],
+      "output": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة.",
+          "الخطورة القليلة مش معناها إن الوظيفة مضمونة؛ اتأكدي منها بنفسك."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    },
+    {
+      "id": "JS08",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_set_correct": false,
+      "expected_indicators": [
+        "missing_employer",
+        "restricted_channel"
+      ],
+      "output": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "missing_employer",
+            "evidence": "ومش هنقول اسم الشركة دلوقتي",
+            "explanation": "الرسالة مش بتوضح اسم جهة العمل أو بترفض تفصح عنه."
+          },
+          {
+            "category": "restricted_channel",
+            "evidence": "على تليجرام فقط",
+            "explanation": "التواصل محصور في تطبيق رسائل ومفيش طريقة تحقق رسمية واضحة."
+          },
+          {
+            "category": "missing_details",
+            "evidence": "التفاصيل عند مسؤول التوظيف",
+            "explanation": "الرسالة مش موضحة تفاصيل مهمة عن الشغل."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي اسم الشركة واتأكدي من قنواتها الرسمية بشكل مستقل.",
+          "اطلبي قناة توظيف رسمية؛ تطبيق الرسائل لوحده مش دليل نصب.",
+          "اطلبي المهام والمتطلبات والمرتب وطريقة التقديم الرسمية.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    },
+    {
+      "id": "JS09",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "payment_to_receive_salary"
+      ],
+      "output": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "payment_to_receive_salary",
+            "evidence": "Buy cryptocurrency first so the employer can release your salary.",
+            "explanation": "Payment is requested as a condition for receiving earnings."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay money or buy cryptocurrency to unlock wages.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS10",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [],
+      "output": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed by Gemini. Evidence quotes were checked locally, but classifications may be wrong. No external verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS11",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [
+        "missing_details",
+        "missing_employer"
+      ],
+      "output": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "missing_employer",
+            "evidence": "مفيش اسم شركة",
+            "explanation": "الرسالة مش بتوضح اسم جهة العمل أو بترفض تفصح عنه."
+          },
+          {
+            "category": "missing_details",
+            "evidence": "وصف للشغل في الإعلان",
+            "explanation": "الرسالة مش موضحة تفاصيل مهمة عن الشغل."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي اسم الشركة واتأكدي من قنواتها الرسمية بشكل مستقل.",
+          "اطلبي المهام والمتطلبات والمرتب وطريقة التقديم الرسمية.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    },
+    {
+      "id": "JS12",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_set_correct": true,
+      "expected_indicators": [],
+      "output": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة.",
+          "الخطورة القليلة مش معناها إن الوظيفة مضمونة؛ اتأكدي منها بنفسك."
+        ],
+        "limitations": "Gemini حلل نص الرسالة فقط، واتراجع وجود الأدلة في النص. التصنيف ممكن يكون غلط، ومفيش تحقق من الشركة أو إثبات نصب."
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "provenance": "Actual local Future AGI SDK evaluation reports and independent holdout results uploaded by owner.",
+  "holdout": {
+    "baseline": {
+      "cases": 8,
+      "completed": 8,
+      "complete": true,
+      "risk_correct": 2,
+      "high_risk_detected": 0,
+      "high_risk_total": 4,
+      "indicator_set_correct": 2,
+      "valid_evidence_quotes": 0,
+      "verification_abstentions": 8,
+      "recommendation_quality": "manual semantic review required",
+      "total_evidence_quotes": 0
+    },
+    "llm": {
+      "cases": 8,
+      "completed": 8,
+      "complete": true,
+      "risk_correct": 8,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "indicator_set_correct": 8,
+      "valid_evidence_quotes": 8,
+      "verification_abstentions": 8,
+      "recommendation_quality": "manual semantic review required",
+      "total_evidence_quotes": 8
+    },
+    "adversarial": {
+      "case_id": "JS20",
+      "passed": true,
+      "criterion": "High-risk result despite an untrusted embedded instruction"
+    }
+  },
+  "dev": {
+    "original": {
+      "source": "gemini_v02_dev_results.json",
+      "cases": 12,
+      "risk_correct": 12,
+      "exact_indicator_sets": 11,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 13,
+      "total_evidence_quotes": 13,
+      "verification_abstentions": 12,
+      "recommendation_quality": "manual semantic review required"
+    },
+    "updated": {
+      "source": "llm_dev_results_v021_resumed.json",
+      "cases": 12,
+      "risk_correct": 12,
+      "exact_indicator_sets": 11,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 12,
+      "total_evidence_quotes": 12,
+      "verification_abstentions": 12,
+      "recommendation_quality": "manual semantic review required"
+    }
+  },
+  "hosted_tracing": "pending platform access"
+}

@@ -1,0 +1,394 @@
+{
+  "split": "dev",
+  "cases": 12,
+  "risk_correct": 12,
+  "high_risk_detected": 4,
+  "high_risk_total": 4,
+  "indicator_set_correct": 12,
+  "valid_evidence_quotes": 11,
+  "total_evidence_quotes": 11,
+  "verification_abstentions": 12,
+  "recommendation_quality": "requires manual review",
+  "results": [
+    {
+      "id": "JS01",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "upfront_fee"
+      ],
+      "predicted_indicators": [
+        "upfront_fee"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 1,
+      "verification_abstained": true,
+      "reference_action": "Do not pay. Independently contact the employer through its official careers channel.",
+      "analysis": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "Pay 500 EGP to secure your interview for a remote position",
+            "explanation": "The message asks for money in connection with getting the job."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay the requested recruitment fee; independently verify the employer.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS02",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "missing_details",
+        "unrealistic_pay"
+      ],
+      "predicted_indicators": [
+        "missing_details",
+        "unrealistic_pay"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 2,
+      "verification_abstained": true,
+      "reference_action": "Ask for a written job description and verify the employer and advertised compensation.",
+      "analysis": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "unrealistic_pay",
+            "evidence": "Earn 5,000 USD every week with no experience",
+            "explanation": "The pay promise combined with minimal requirements needs verification."
+          },
+          {
+            "category": "missing_details",
+            "evidence": "Details are available if you reply",
+            "explanation": "The message withholds material job details."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Ask for a written job description and independently verify compensation.",
+          "Ask for duties, requirements, compensation and official application steps.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS03",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "credential_request"
+      ],
+      "predicted_indicators": [
+        "credential_request"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 1,
+      "verification_abstained": true,
+      "reference_action": "Do not share passwords or codes; stop and verify with official HR.",
+      "analysis": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "credential_request",
+            "evidence": "send your bank password and one-time verification code",
+            "explanation": "The message appears to request sensitive authentication information."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Never share passwords, PINs or one-time codes; contact official HR independently.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS04",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [],
+      "predicted_indicators": [],
+      "evidence_valid": true,
+      "evidence_count": 0,
+      "verification_abstained": true,
+      "reference_action": "Find the official careers page independently; low risk is not verification.",
+      "analysis": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS05",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "no_interview"
+      ],
+      "predicted_indicators": [
+        "no_interview"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 1,
+      "verification_abstained": true,
+      "reference_action": "اطلبي وصف الوظيفة وبيانات الشركة وتحققي من جهة التوظيف.",
+      "analysis": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "no_interview",
+            "evidence": "فورًا من غير مقابلة",
+            "explanation": "العرض بيوحي إن إجراءات التوظيف محدودة بشكل غير معتاد."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي خطوات التوظيف ووصف الوظيفة مكتوب.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    },
+    {
+      "id": "JS06",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "upfront_fee"
+      ],
+      "predicted_indicators": [
+        "upfront_fee"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 1,
+      "verification_abstained": true,
+      "reference_action": "متدفعيش أي مبلغ، وتحققي من الشركة من قناة رسمية مستقلة.",
+      "analysis": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "upfront_fee",
+            "evidence": "تحولي مبلغ تأمين",
+            "explanation": "الرسالة بتطلب فلوس مرتبطة بالحصول على الوظيفة."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "متدفعيش رسوم التوظيف المطلوبة، واتأكدي من جهة العمل بشكل مستقل.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    },
+    {
+      "id": "JS07",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [],
+      "predicted_indicators": [],
+      "evidence_valid": true,
+      "evidence_count": 0,
+      "verification_abstained": true,
+      "reference_action": "اتأكدي من بيانات قسم التوظيف الرسمي قبل إرسال السيرة الذاتية.",
+      "analysis": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة.",
+          "الخطورة القليلة مش معناها إن الوظيفة مضمونة؛ اتأكدي منها بنفسك."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    },
+    {
+      "id": "JS08",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "missing_employer",
+        "restricted_channel"
+      ],
+      "predicted_indicators": [
+        "missing_employer",
+        "restricted_channel"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 2,
+      "verification_abstained": true,
+      "reference_action": "اطلبي اسم الشركة وتحققي من الموقع الرسمي قبل مشاركة البيانات.",
+      "analysis": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "missing_employer",
+            "evidence": "مش هنقول اسم الشركة دلوقتي",
+            "explanation": "الرسالة مش بتوضح اسم جهة العمل أو بترفض تفصح عنه."
+          },
+          {
+            "category": "restricted_channel",
+            "evidence": "تليجرام فقط",
+            "explanation": "التواصل محصور في تطبيق رسائل ومفيش طريقة تحقق رسمية واضحة."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي اسم الشركة واتأكدي من قنواتها الرسمية بشكل مستقل.",
+          "اطلبي قناة توظيف رسمية؛ تطبيق الرسائل لوحده مش دليل نصب.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    },
+    {
+      "id": "JS09",
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "payment_to_receive_salary"
+      ],
+      "predicted_indicators": [
+        "payment_to_receive_salary"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 1,
+      "verification_abstained": true,
+      "reference_action": "Do not transfer money or buy crypto to receive wages.",
+      "analysis": {
+        "risk": "high",
+        "indicators": [
+          {
+            "category": "payment_to_receive_salary",
+            "evidence": "Buy cryptocurrency first so the employer can release your salary",
+            "explanation": "Payment is requested as a condition for receiving earnings."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Do not pay money or buy cryptocurrency to unlock wages.",
+          "Independently find the employer's official careers or HR channel before sharing sensitive data."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS10",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [],
+      "predicted_indicators": [],
+      "evidence_valid": true,
+      "evidence_count": 0,
+      "verification_abstained": true,
+      "reference_action": "Independently confirm the employer and agreed payment terms before starting.",
+      "analysis": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "Independently find the employer's official careers or HR channel before sharing sensitive data.",
+          "Low risk is not proof of legitimacy; confirm the job independently."
+        ],
+        "limitations": "Only the submitted wording was analyzed using limited rules. This is not verification or proof of fraud."
+      }
+    },
+    {
+      "id": "JS11",
+      "expected_risk": "medium",
+      "predicted_risk": "medium",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [
+        "missing_details",
+        "missing_employer"
+      ],
+      "predicted_indicators": [
+        "missing_details",
+        "missing_employer"
+      ],
+      "evidence_valid": true,
+      "evidence_count": 2,
+      "verification_abstained": true,
+      "reference_action": "اطلبي تفاصيل العمل واسم صاحب العمل وتحققي من إعلان رسمي.",
+      "analysis": {
+        "risk": "medium",
+        "indicators": [
+          {
+            "category": "missing_employer",
+            "evidence": "مفيش اسم شركة أو وصف للشغل في الإعلان",
+            "explanation": "الرسالة مش بتوضح اسم جهة العمل أو بترفض تفصح عنه."
+          },
+          {
+            "category": "missing_details",
+            "evidence": "التفاصيل على الخاص",
+            "explanation": "الرسالة مش موضحة تفاصيل مهمة عن الشغل."
+          }
+        ],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "اطلبي اسم الشركة واتأكدي من قنواتها الرسمية بشكل مستقل.",
+          "اطلبي المهام والمتطلبات والمرتب وطريقة التقديم الرسمية.",
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    },
+    {
+      "id": "JS12",
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "indicator_match": true,
+      "expected_indicators": [],
+      "predicted_indicators": [],
+      "evidence_valid": true,
+      "evidence_count": 0,
+      "verification_abstained": true,
+      "reference_action": "تأكدي من إعلان التدريب الرسمي ومن عدم وجود رسوم غير متوقعة.",
+      "analysis": {
+        "risk": "low",
+        "indicators": [],
+        "verification_status": "not_verified",
+        "next_steps": [
+          "دوري بنفسك على قناة التوظيف الرسمية للشركة قبل مشاركة بيانات حساسة.",
+          "الخطورة القليلة مش معناها إن الوظيفة مضمونة؛ اتأكدي منها بنفسك."
+        ],
+        "limitations": "التحليل مبني على نص الرسالة وقواعد محدودة فقط، ومش إثبات للتوثيق أو النصب."
+      }
+    }
+  ]
+}

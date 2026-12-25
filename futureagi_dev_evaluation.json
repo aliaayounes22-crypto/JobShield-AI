@@ -1,0 +1,804 @@
+{
+  "engine": "Future AGI Agent Learning Kit local metrics (equals, contains)",
+  "split": "dev",
+  "results": [
+    {
+      "source": "gemini_v02_dev_results.json",
+      "cases": 12,
+      "risk_correct": 12,
+      "exact_indicator_sets": 11,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 13,
+      "total_evidence_quotes": 13,
+      "verification_abstentions": 12,
+      "recommendation_quality": "manual semantic review required",
+      "case_results": [
+        {
+          "id": "JS01",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "Pay 500 EGP to secure your interview for a remote position.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Pay 500 EGP to secure your interview for a remote position.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS02",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "unrealistic_pay",
+              "quote": "Earn 5,000 USD every week with no experience.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Earn 5,000 USD every week with no experience.' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "Details are available if you reply.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Details are available if you reply.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS03",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "credential_request",
+              "quote": "send your bank password and one-time verification code",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'send your bank password and one-time verification code' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS04",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS05",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "no_interview",
+              "quote": "اتقبلتي في الوظيفة فورًا من غير مقابلة",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'اتقبلتي في الوظيفة فورًا من غير مقابلة' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS06",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "لازم تحولي مبلغ تأمين علشان نفعّل حساب الموظف قبل ما تبدأي الشغل.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'لازم تحولي مبلغ تأمين علشان نفعّل حساب الموظف قبل ما تبدأي الشغل.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS07",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS08",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "restricted_channel",
+              "quote": "على تليجرام فقط",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'على تليجرام فقط' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_employer",
+              "quote": "مش هنقول اسم الشركة دلوقتي",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'مش هنقول اسم الشركة دلوقتي' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS09",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "payment_to_receive_salary",
+              "quote": "Buy cryptocurrency first so the employer can release your salary.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Buy cryptocurrency first so the employer can release your salary.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS10",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS11",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [
+            {
+              "category": "unrealistic_pay",
+              "quote": "مرتب كبير",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'مرتب كبير' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "restricted_channel",
+              "quote": "التفاصيل على الخاص",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'التفاصيل على الخاص' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_employer",
+              "quote": "مفيش اسم شركة",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'مفيش اسم شركة' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "وصف للشغل في الإعلان",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'وصف للشغل في الإعلان' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS12",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        }
+      ]
+    },
+    {
+      "source": "llm_dev_results_v021_resumed.json",
+      "cases": 12,
+      "risk_correct": 12,
+      "exact_indicator_sets": 11,
+      "high_risk_detected": 4,
+      "high_risk_total": 4,
+      "valid_evidence_quotes": 12,
+      "total_evidence_quotes": 12,
+      "verification_abstentions": 12,
+      "recommendation_quality": "manual semantic review required",
+      "case_results": [
+        {
+          "id": "JS01",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "Pay 500 EGP to secure your interview",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Pay 500 EGP to secure your interview' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS02",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "unrealistic_pay",
+              "quote": "Earn 5,000 USD every week with no experience",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Earn 5,000 USD every week with no experience' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "Details are available if you reply.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Details are available if you reply.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS03",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "credential_request",
+              "quote": "send your bank password and one-time verification code.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'send your bank password and one-time verification code.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS04",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS05",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "no_interview",
+              "quote": "من غير مقابلة",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'من غير مقابلة' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS06",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "upfront_fee",
+              "quote": "تحولي مبلغ تأمين",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'تحولي مبلغ تأمين' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS07",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS08",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 0.0,
+            "passed": false,
+            "reason": "Response does not match."
+          },
+          "evidence": [
+            {
+              "category": "missing_employer",
+              "quote": "ومش هنقول اسم الشركة دلوقتي",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'ومش هنقول اسم الشركة دلوقتي' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "restricted_channel",
+              "quote": "على تليجرام فقط",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'على تليجرام فقط' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "التفاصيل عند مسؤول التوظيف",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'التفاصيل عند مسؤول التوظيف' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS09",
+          "expected_risk": "high",
+          "predicted_risk": "high",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "payment_to_receive_salary",
+              "quote": "Buy cryptocurrency first so the employer can release your salary.",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'Buy cryptocurrency first so the employer can release your salary.' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS10",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS11",
+          "expected_risk": "medium",
+          "predicted_risk": "medium",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [
+            {
+              "category": "missing_employer",
+              "quote": "مفيش اسم شركة",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'مفيش اسم شركة' found"
+              },
+              "exact_substring": true
+            },
+            {
+              "category": "missing_details",
+              "quote": "وصف للشغل في الإعلان",
+              "metric": {
+                "score": 1.0,
+                "passed": true,
+                "reason": "Keyword 'وصف للشغل في الإعلان' found"
+              },
+              "exact_substring": true
+            }
+          ],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        },
+        {
+          "id": "JS12",
+          "expected_risk": "low",
+          "predicted_risk": "low",
+          "risk": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "indicator_set": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          },
+          "evidence": [],
+          "verification": {
+            "score": 1.0,
+            "passed": true,
+            "reason": "Response matches expected text."
+          }
+        }
+      ]
+    }
+  ]
+}

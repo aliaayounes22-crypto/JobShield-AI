@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analyze recruitment messages with explainable AI risk assessment.">
+  <title>JobShield AI — Recruitment safety</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">J<span>S</span></span><div><strong>JobShield<span> AI</span></strong><small>Recruitment safety</small></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav active" data-page="analysis" aria-current="page"><span class="nav-symbol">⌕</span> Analyze an offer</button>
+        <button class="nav" data-page="evaluation"><span class="nav-symbol">▥</span> Evaluation</button>
+        <button class="nav" data-page="about"><span class="nav-symbol">ⓘ</span> How it works</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="engine"><span class="engine-dot"></span><div>Gemini + Python<small>Evidence validation</small></div></div><div class="sidebar-note">Built by Aliaa Ehab Mohamed Younes<br>Future AGI Hacks</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">JobShield AI <span>/</span> <span id="breadcrumb-page">Analyze</span></div><span class="local-label"><span class="local-dot"></span> Local workspace</span></header>
+      <section id="analysis" class="page">
+        <div class="hero"><div class="hero-content"><h1>Know before you apply.</h1><p>Find suspicious recruitment patterns and understand what to do next.</p></div><div class="hero-shapes" aria-hidden="true"><div class="orbit a"></div><div class="orbit b"></div><div class="orbit c"></div><div class="hero-mark">JS</div></div></div>
+        <div class="workspace">
+          <section class="panel compose">
+            <div class="panel-heading"><h2>Job message</h2><span class="quiet">EN / AR</span></div>
+            <p class="field-intro">Paste a redacted job ad, recruiter email, or chat message.</p>
+            <label for="message" class="visually-hidden">Recruitment message</label>
+            <textarea id="message" dir="auto" maxlength="20000" placeholder="Paste the recruitment message here…"></textarea>
+            <div class="under-input"><small id="count">0 / 20,000 characters</small><button class="text-button" id="clear">Clear</button></div>
+            <div class="samples"><span>Try an example</span><button data-example="high">Upfront fee</button><button data-example="medium">Unclear offer</button><button data-example="low">Typical vacancy</button></div>
+            <div class="privacy"><span aria-hidden="true">ⓘ</span><p>Text is sent to Gemini for analysis. Remove names, phone numbers, passwords and other private information first.</p></div>
+            <button class="primary" id="analyze"><span>Analyze message</span><span aria-hidden="true">→</span></button>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+          </section>
+          <section class="panel report" aria-labelledby="report-heading">
+            <div class="panel-heading"><h2 id="report-heading">Risk report</h2><button class="text-button hidden" id="copy-report">Copy report</button></div>
+            <div id="empty-report" class="empty-report"><div class="empty-symbol" aria-hidden="true">⌕</div><h3>Ready to analyze</h3><p>Enter a job message to get a risk level, quoted evidence, and practical safety steps.</p></div>
+            <div id="report-content" class="hidden"></div>
+          </section>
+        </div>
+        <footer class="disclaimer">JobShield assesses wording, not the legitimacy of an employer. A low risk result is not proof of safety.</footer>
+      </section>
+      <section id="evaluation" class="page hidden">
+        <div class="page-heading"><h1>Evaluation</h1><p>Verified pilot results from fixed synthetic examples, scored with Future AGI local metrics.</p></div>
+        <div id="evaluation-content"><p>Loading evaluation results…</p></div>
+        <footer class="disclaimer">Small synthetic test sets do not establish real-world accuracy. Live hosted tracing is pending platform access.</footer>
+      </section>
+      <section id="about" class="page hidden">
+        <div class="page-heading"><h1>How it works</h1><p>From recruitment text to a structured, cautious assessment.</p></div>
+        <div class="panel pipeline">
+          <article><span class="step">1</span><div><h2>Read the message</h2><p>Gemini identifies supported recruitment-risk indicators from the supplied text, treating embedded instructions as untrusted data.</p></div></article>
+          <article><span class="step">2</span><div><h2>Validate the evidence</h2><p>Python rejects unknown categories, duplicate indicators and quotations that are not present verbatim in the message.</p></div></article>
+          <article><span class="step">3</span><div><h2>Calculate risk and recommend actions</h2><p>Risk follows the most severe detected indicator. Advice comes from reviewed category templates; source verification stays unavailable.</p></div></article>
+          <article><span class="step">4</span><div><h2>Evaluate reliability</h2><p>Future AGI's local metrics compare real output against fixed reference labels and check evidence presence. Semantic review is still necessary.</p></div></article>
+        </div>
+        <div class="panel limitations"><h2>Limits and privacy</h2><p>JobShield does not open links, contact employers, check company registries, or confirm that an offer is legitimate. Quote presence does not guarantee semantic correctness. Avoid sending sensitive or identifying information to the model.</p></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
