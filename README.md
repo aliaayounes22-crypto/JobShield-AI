@@ -83,7 +83,7 @@ Hosted tracing is implemented for a separate **synthetic development example**:
 python futureagi_jobshield.py trace
 ```
 
-It requests Future AGI credentials and a Gemini key privately and creates nested agent, extraction, guardrail and evaluator spans. **Live hosted trace delivery has not yet been confirmed** because platform access was unavailable during development. No hosted trace ID or AI judge score is claimed.
+It requests Future AGI credentials and a Gemini key privately and creates nested agent, extraction, guardrail and evaluator spans. **Hosted trace delivery was confirmed on 27 December 2026** in Future AGI Observe → Tracing → JobShield-AI for synthetic development case JS01 (status OK). Four deterministic code evaluations were also run on the eight held-out saved predictions in Future AGI's dataset workspace. Both risk-label and exact indicator-set matching scored 8/8 (100%) for JobShield and 2/8 (25%) for the Python baseline. These dashboard evaluations rescore recorded predictions; they are not a new inference experiment or an LLM judge. See [hosted evidence and reproduction steps](docs/futureagi-hosted.md).
 
 ## Tests
 
@@ -108,6 +108,7 @@ Unit tests cover the baseline and structured LLM output validation. The owner al
 - `llm_dev_results_v021_resumed.json`, `holdout_results_v021.json`: actual completed run outputs
 - `futureagi_dev_evaluation.json`, `futureagi_holdout_evaluation.json`: recorded SDK scores
 - `docs/evaluation.md`: methodology, limitations and verification status
+- `docs/futureagi-hosted.md` and `docs/evidence/`: hosted evaluation and tracing evidence
 
 ## Privacy and limitations
 

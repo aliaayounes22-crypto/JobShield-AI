@@ -49,6 +49,6 @@ These tests are functional checks, not additional independent benchmark examples
 
 ## Limitations and next steps
 
-All 20 benchmark messages are synthetic; 8 holdout examples are too few to establish real-world accuracy. Literal quote matching does not establish semantic alignment or adequate context. Recommendation quality requires manual semantic review. The app does not confirm employer identity or determine fraud. The hosted Future AGI trace has not been verified due to platform access issues. No hosted judge results are claimed.
+All 20 benchmark messages are synthetic; 8 holdout examples are too few to establish real-world accuracy. Literal quote matching does not establish semantic alignment or adequate context. Recommendation quality requires manual semantic review. The app does not confirm employer identity or determine fraud. A hosted Future AGI trace for JS01 and four hosted deterministic dataset evaluations were verified on 27 December 2026. These evaluations use saved outputs and are not hosted LLM-judge results. See [hosted evidence](futureagi-hosted.md).
 
 For further model improvement, create a new development dataset and a new independent holdout rather than tune against these scored holdout cases.
