@@ -89,3 +89,7 @@ The original Flask/Vercel endpoints are unchanged. This local single-host candid
 - Update presentation with the graph and actual independently observed recovery result, retaining the original benchmark size and limitations.
 - Add a clearly labeled recovery report to Future AGI documentation; optionally export a separate synthetic trace, without claiming production tracing.
 - Update competition materials only after a working hosted or reproducible local candidate and user approval.
+
+### Windows UTF-8 compatibility
+
+The JSON-over-stdio Python bridge uses explicit UTF-8 bytes for input and output, independent of the Windows system code page. If running an older copy, set `PYTHONIOENCODING=utf-8` and `PYTHONUTF8=1` in the same terminal before launching. Do not bypass exact evidence validation: if a saved extraction contains evidence that is not literally present in the original message, resuming the same checkpoint cannot repair the model output. Record the rejected run, delete it using the local UI if no longer needed, and start a new fully redacted message after correcting the environment.

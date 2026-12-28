@@ -10,9 +10,10 @@ from resume_evaluation import retryable
 
 
 def main():
+    # JSON-over-stdio is always UTF-8, independent of Windows console code pages.
     op = None
     try:
-        data = json.load(sys.stdin)
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
         op, message = data["op"], data["message"]
         validate_message(message)
         if op == "validate":
@@ -38,4 +39,4 @@ def main():
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), ensure_ascii=False))
+    sys.stdout.buffer.write((json.dumps(main(), ensure_ascii=False) + "\n").encode("utf-8"))

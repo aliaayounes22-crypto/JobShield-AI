@@ -129,3 +129,22 @@ test('crash after finished checkpoint but before application result commit',asyn
   const done=await runJob(id,{storeDir:dir,bridge:()=>{throw Error('No repeated steps allowed');}});
   assert.equal(done.status,'completed');assert.equal(done.report.risk,'high');assert.equal(done.attempts,1);
 });
+
+test('Python bridge transports Arabic literally even with a non-UTF-8 Windows-style code page',()=>{
+  const bridgeFile=fileURLToPath(new URL('../bridge.py',import.meta.url));
+  for (const codePage of ['cp1252','cp1256']) {
+    const invoke=(op,detection)=>{
+      const result=spawnSync(process.env.PYTHON||'python',[bridgeFile],{
+        env:{...process.env,PYTHONIOENCODING:codePage,PYTHONUTF8:'0'},
+        input:JSON.stringify({op,message:arabic,detection}),encoding:'utf8',
+      });
+      assert.equal(result.status,0,result.stderr);
+      return JSON.parse(result.stdout);
+    };
+    assert.deepEqual(invoke('validate'),{ok:true,value:{message:arabic}},codePage);
+    const report=invoke('report',detected('upfront_fee','دفع 300 جنيه لتحديد ميعاد مقابلة التدريب').value);
+    assert.equal(report.ok,true,codePage);
+    assert.equal(report.value.risk,'high',codePage);
+    assert.equal(report.value.indicators[0].evidence,'دفع 300 جنيه لتحديد ميعاد مقابلة التدريب',codePage);
+  }
+});

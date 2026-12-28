@@ -34,3 +34,11 @@ node --test test_trusted_sources.js
 The process kill, checkpoint persistence, Omega replay and Python evidence validation are real. Provider calls in the automated recovery tests are clearly labeled fixtures; the regression replays existing extraction fields. The count above is extraction attempts, not measured token use or provider-billed requests. No new live Gemini inference was made and the eight-case original evaluation is not a real-world accuracy guarantee. The local browser automation attempt could not launch the installed Chromium executable; the HTTP interface and script syntax were tested but visual browser review remains pending. The public Vercel demo and competition submission have not been changed.
 
 Next gate: privately configure the Gemini key and repeat the same pause/restart/resume sequence on a new redacted message, then prove the isolated hosted version using persistent storage before any production merge.
+
+## Follow-up local live verification and encoding fix (29 December 2026)
+
+The owner demonstrated a live Gemini pause/resume on an unseen synthetic English offer requesting a 450 EGP recruitment fee: one extraction attempt, checkpoint 2 paused, checkpoint 4 completed, same job ID, high risk with the matching evidence and verification abstention. This was a direct pause/resume, not a confirmed server restart.
+
+A later Arabic live run was rejected at the evidence/report step: both detected categories were plausible but neither extracted quotation exactly matched the original text. The original guardrail correctly failed closed. A compatibility test independently reproduced an Arabic workflow failure with Python stdio forced to cp1252. The bridge now explicitly reads and writes UTF-8 bytes; the forced cp1252 Arabic workflow test and new direct cp1252/cp1256 transport test passed locally. This does not establish that the code page was the sole cause of the owner's rejected extraction; a fresh live Arabic run and server restart are still needed. No original classifier code, prompt, dataset or saved benchmark was changed.
+
+Full Omega test suite after the UTF-8 fix: **11/11 passed**, including all 20 replayed reports.
