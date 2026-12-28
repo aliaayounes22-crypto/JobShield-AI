@@ -25,3 +25,7 @@ llm_dev_results.json
 llm_dev_results_v021_retry.json
 llm_js11_retest.json
 futureagi_trace_run.json
+
+# Omega local private runtime files
+.jobshield-omega/
+node_modules/

@@ -1,0 +1,14 @@
+{
+  "name": "jobshield-omega",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.7.0"
+  }
+}

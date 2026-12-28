@@ -113,3 +113,16 @@ Unit tests cover the baseline and structured LLM output validation. The owner al
 ## Privacy and limitations
 
 The submitted text is sent to Gemini. Remove names, contact details, account numbers, passwords and sensitive recruitment information before use. Do not commit API keys or credentials. The local app does not intentionally persist user submissions. External employers, links and job listings are not validated. This is an educational risk-assessment prototype, not proof of fraud or professional verification.
+
+## Experimental Omega durable execution (Track 1 candidate)
+
+A separate local prototype uses **Future AGI Omega** to checkpoint and resume the same recruitment analysis through the frozen Gemini + Python functions. The original website and benchmark remain unchanged.
+
+To run the candidate locally with your Gemini key (Node.js >=22.18 and Python 3.12+ required):
+
+```sh
+npm ci --prefix omega
+python omega/launch_local.py
+```
+
+Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; live Gemini recovery and hosted deployment validation are still pending. See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).

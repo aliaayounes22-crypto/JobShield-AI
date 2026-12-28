@@ -1,0 +1,9 @@
+.omega-box{border:1px solid #c7ded8;background:#f7fbf9;border-radius:12px;padding:14px;margin:0 0 14px;display:grid;gap:10px}
+.omega-line{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#174f45}
+.omega-badge{font-size:11px;text-transform:capitalize;padding:4px 8px;border-radius:10px;background:#e4eeeb;color:#315b53;font-weight:650}
+.omega-badge[data-state="running"]{background:#dceefa;color:#17557b}.omega-badge[data-state="interrupted"],.omega-badge[data-state="paused"]{background:#fff1d2;color:#895f13}.omega-badge[data-state="completed"]{background:#d8f4e3;color:#176744}.omega-badge[data-state="failed"]{background:#ffede6;color:#a23832}
+.omega-note,.omega-detail{font-size:11px;color:#52676d;margin:0;overflow-wrap:anywhere}
+.omega-option{display:flex;gap:8px;align-items:center;font-size:12px;color:#244750}
+.omega-steps{list-style:none;display:grid;gap:6px;padding:0;margin:0;font-size:12px;color:#68817e}
+.omega-steps li:before{content:"○";margin-right:8px}.omega-steps li.saved{color:#16745a;font-weight:650}.omega-steps li.saved:before{content:"●"}
+.omega-actions{display:flex;flex-wrap:wrap;gap:6px}.omega-actions button{border:1px solid #c4d9d3;border-radius:7px;background:white;color:#176744;font-size:12px;font-weight:600;padding:6px 10px}.omega-actions button:disabled{opacity:.45;cursor:default}

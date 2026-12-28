@@ -1,0 +1,4 @@
+node_modules/
+.jobshield-omega/
+*.sqlite*
+*.journal.jsonl
