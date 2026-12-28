@@ -42,3 +42,18 @@ The owner demonstrated a live Gemini pause/resume on an unseen synthetic English
 A later Arabic live run was rejected at the evidence/report step: both detected categories were plausible but neither extracted quotation exactly matched the original text. The original guardrail correctly failed closed. A compatibility test independently reproduced an Arabic workflow failure with Python stdio forced to cp1252. The bridge now explicitly reads and writes UTF-8 bytes; the forced cp1252 Arabic workflow test and new direct cp1252/cp1256 transport test passed locally. This does not establish that the code page was the sole cause of the owner's rejected extraction; a fresh live Arabic run and server restart are still needed. No original classifier code, prompt, dataset or saved benchmark was changed.
 
 Full Omega test suite after the UTF-8 fix: **11/11 passed**, including all 20 replayed reports.
+
+## Confirmed live local recovery after server restart (29 December 2026)
+
+The owner ran a fresh synthetic Arabic recruitment message on Windows using the actual Gemini API, with `PYTHONIOENCODING=utf-8` and `PYTHONUTF8=1` in the local terminal (the older downloaded copy). The owner confirmed pressing Ctrl+C to stop the local server, relaunching it, entering the API key privately again, refreshing the page and pressing Resume. The screenshots before and after show the same application job ID and the following values:
+
+| Observed UI field | Before restart | After resume |
+|---|---|---|
+| Status | Paused | Completed |
+| Omega checkpoint | 2 | 4 |
+| Extraction attempts | 1 | 1 |
+| Validation and final report steps | Pending | Complete |
+
+This confirms real-provider recovery across a clean local server restart at a persisted checkpoint. The screenshots verify progress, job identity and the application-level extraction attempt count; the full Arabic risk report was not yet inspected separately. The API key was not shared or captured. This is distinct from the automated SIGKILL tests using provider fixtures; it is not a hosted recovery or proof of no repeat provider calls after a crash *during* an uncommitted request. The permanent UTF-8 bridge fix is covered by 11/11 automated Omega tests; the owner used the environment workaround for this successful live run.
+
+Next gate: validate a separate hosted candidate with genuinely persistent storage, authentication and retention protections. No production deployment or project submission has been changed.

@@ -1,6 +1,6 @@
 # JobShield AI — Omega durable execution (Track 1 experimental branch)
 
-**Status:** Candidate implementation; local proof only. Original v0.2.1 production deployment and submission are unchanged.  
+**Status:** Candidate implementation; local live Gemini checkpoint recovery confirmed after a server restart. Original v0.2.1 production deployment and submission are unchanged.  
 **Author:** Aliaa Ehab Mohamed Younes (Team Alyra)
 
 ## Requirements and approach
@@ -81,9 +81,9 @@ Original fixed holdout results (8 synthetic messages): risk accuracy and exact i
 
 Checkpoint state and the per-job journal include the input and model output. The local data directory defaults to `.jobshield-omega/` (override with `JOBSHIELD_OMEGA_DIR`), is private on Unix and excluded from git. Use only synthetic or fully redacted text. The prototype does not automatically expire jobs; delete each job after use. Deletion removes its records/journal, but is not a guarantee of forensic erasure. Do not use shared machines for confidential data.
 
-The original Flask/Vercel endpoints are unchanged. This local single-host candidate is not a public multi-tenant deployment. **Do not use Vercel function memory or a temporary filesystem as the durable store.** A public preview requires a separate persistent backend, access controls and user/job ownership, request limits, retention/deletion, concurrent worker recovery and verified secret handling. No paid hosting has been purchased. Do not merge into main or update the current submission until after the live Gemini recovery test and a separate deployment review.
+The original Flask/Vercel endpoints are unchanged. This local single-host candidate is not a public multi-tenant deployment. **Do not use Vercel function memory or a temporary filesystem as the durable store.** A public preview requires a separate persistent backend, access controls and user/job ownership, request limits, retention/deletion, concurrent worker recovery and verified secret handling. No paid hosting has been purchased. The owner-confirmed live local Gemini recovery test passed; see the [recovery evidence](../reports/omega/local_recovery_2026-12-28.md). Do not merge into main or update the current submission until a separate deployment review and owner approval.
 
-## Demo and submission checklist (pending live verification)
+## Demo and submission checklist (hosted verification and materials pending)
 
 - Record a new, unseen message, a real extraction, persisted checkpoint, interruption, resume, and final report. Show job ID, checkpoint and attempt count. Do not call synthetic-provider tests a live Gemini result.
 - Update presentation with the graph and actual independently observed recovery result, retaining the original benchmark size and limitations.

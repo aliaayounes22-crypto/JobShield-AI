@@ -125,4 +125,4 @@ npm ci --prefix omega
 python omega/launch_local.py
 ```
 
-Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; live Gemini recovery and hosted deployment validation are still pending. See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).
+Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; a live Gemini recovery test on Windows has also completed after a full local server restart (same job ID, one extraction attempt). Hosted deployment validation is still pending. See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).
