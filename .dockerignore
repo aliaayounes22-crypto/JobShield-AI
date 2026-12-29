@@ -1,0 +1,15 @@
+**
+!omega/
+!omega/*.mjs
+!omega/*.py
+!omega/*.js
+!omega/*.css
+!omega/Dockerfile
+!omega/package*.json
+!agent.py
+!llm_agent.py
+!resume_evaluation.py
+!web/
+!web/**
+!reports/
+!reports/public_metrics.json

@@ -126,3 +126,7 @@ python omega/launch_local.py
 ```
 
 Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; a live Gemini recovery test on Windows has also completed after a full local server restart (same job ID, one extraction attempt). Hosted deployment validation is still pending. See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).
+
+### Hosted candidate (not yet validated online)
+
+The separate Render Docker + Upstash Redis candidate stores native Omega checkpoints and the activity journal externally. Local launch remains unchanged. See the [deployment and acceptance-test guide](docs/omega-hosted-candidate.md). Do not change production or submission until live recovery is verified.

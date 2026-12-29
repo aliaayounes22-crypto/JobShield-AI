@@ -49,12 +49,12 @@ function unwrap(result){
 }
 export async function runJob(id,{
   storeDir, bridge=pythonBridge, pauseAfterExtraction=false, retryDelays=[1000,3000],
-  afterCheckpoint=async()=>{},beforeReport=async()=>{}
+  afterCheckpoint=async()=>{},beforeReport=async()=>{}, storeFactory=()=>new JobStore(storeDir), journalStore=null
 }={}) {
-  const store=new JobStore(storeDir); let claimed=false; let extractionFailure=null;
+  const store=storeFactory(); let claimed=false; let extractionFailure=null;
   try {
-    const job=store.claim(id);
-    if(job.status==='completed')return store.snapshot(id);
+    const job=await store.claim(id);
+    if(job.status==='completed')return await store.snapshot(id);
     claimed=true;
     const drain=new AbortController();
     const registry=new ToolRegistry();
@@ -68,11 +68,11 @@ export async function runJob(id,{
       inputSchema:schema({message:messageSchema},['message']),annotations:{...annotation,openWorld:true},
       execute:async({message})=>{
         for(let i=0;;i++){
-          store.event(id,'provider.attempt','extract_indicators',{attempt:i+1});
+          await store.event(id,'provider.attempt','extract_indicators',{attempt:i+1});
           const result=await bridge('extract',message);
           if(result.ok)return result.value;
           if(!result.retryable||i>=retryDelays.length){extractionFailure=result.code;return unwrap(result);}
-          store.event(id,'provider.retry','extract_indicators',{attempt:i+1,code:result.code});
+          await store.event(id,'provider.retry','extract_indicators',{attempt:i+1,code:result.code});
           await delay(retryDelays[i]);
         }
       }
@@ -84,17 +84,17 @@ export async function runJob(id,{
     }));
     const runner=new AgentWorkflowRunner({
       runtime:new OmegaRuntime({tools:registry}),
-      journal:{store:new FileOmegaDurableTaskJournalStore(store.journalPath(id)),runId:id},
+      journal:{store:journalStore||new FileOmegaDurableTaskJournalStore(store.journalPath(id)),runId:id},
       maxSupersteps:12, maxConcurrency:1,
       onEvent:async event=>{
         if(event.kind==='workflow.checkpointed'){
-          store.checkpoint(id,event);
+          await store.checkpoint(id,event);
           await afterCheckpoint(event.checkpoint);
-          const pauseRequested=store.get(id).pause_requested;
+          const pauseRequested=(await store.get(id)).pause_requested;
           if((pauseAfterExtraction&&event.checkpoint.completedNodeIds.includes('extract_indicators'))||pauseRequested)
             drain.abort();
         } else if(['workflow.started','workflow.step.started','workflow.step.finished','workflow.step.failed','workflow.waiting','workflow.finished','workflow.failed'].includes(event.kind)){
-          store.event(id,event.kind,event.nodeId||null,{omegaRunId:event.workflowRunId});
+          await store.event(id,event.kind,event.nodeId||null,{omegaRunId:event.workflowRunId});
         }
       }
     });
@@ -103,20 +103,20 @@ export async function runJob(id,{
       await runner.resume(workflow,input,{checkpoint:JSON.parse(job.checkpoint)}):
       await runner.run(workflow,input);
     if(result.status==='waiting'){
-      store.finish(id,'paused');
+      await store.finish(id,'paused');
     } else if(result.status==='succeeded'||result.status==='completed'){
       const report=result.output;
       if(!report||!['low','medium','high'].includes(report.risk)||report.verification_status!=='not_verified'||!Array.isArray(report.indicators))
         throw new Error('invalid_final_report');
-      store.finish(id,'completed',{report});
+      await store.finish(id,'completed',{report});
     } else {
-      store.finish(id,'failed',{error:extractionFailure||'analysis_not_completed'});
+      await store.finish(id,'failed',{error:extractionFailure||'analysis_not_completed'});
     }
-    return store.snapshot(id);
+    return await store.snapshot(id);
   } catch(error) {
     if(claimed){
-      try{store.finish(id,'failed',{error:'execution_failed'});}catch{}
+      try{await store.finish(id,'failed',{error:'execution_failed'});}catch{}
     }
     throw error;
-  } finally {store.close();}
+  } finally {await store.close();}
 }

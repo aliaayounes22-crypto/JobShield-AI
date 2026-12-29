@@ -1,10 +1,11 @@
 'use strict';
 // Local preview overlay only. Existing report renderer, navigation, sources and metrics remain unchanged.
 (() => {
+  const hosted=document.body.dataset.omegaHosted==='true';
   const root=el('section','omega-box');
   root.setAttribute('aria-label','Durable workflow');
   const heading=el('div','omega-line');heading.append(el('strong','','Omega workflow'),el('span','omega-badge','Ready'));
-  const note=el('p','omega-note','Use only synthetic or fully redacted text. Checkpoints are stored locally until you delete the job.');
+  const note=el('p','omega-note',hosted?'Hosted demo: synthetic or fully redacted text only. Remote checkpoints expire after 24 hours or upon deletion.':'Use only synthetic or fully redacted text. Checkpoints are stored locally until you delete the job.');
   const check=document.createElement('input');check.type='checkbox';check.checked=true;
   const label=el('label','omega-option');label.append(check,document.createTextNode('Pause after extraction (judge demonstration)'));
   const progress=el('ol','omega-steps');
@@ -14,7 +15,9 @@
   const actions=el('div','omega-actions');
   const pause=el('button','','Pause'),kill=el('button','','Interrupt worker'),resume=el('button','','Resume'),del=el('button','','Delete saved job');
   for(const button of [pause,kill,resume,del]){button.type='button';button.disabled=true;actions.append(button);}
-  root.append(heading,note,label,progress,detail,actions);
+  const consent=document.createElement('input');consent.type='checkbox';
+  const consentLabel=el('label','omega-option');consentLabel.append(consent,document.createTextNode('I confirm that this is synthetic or fully redacted text.'));
+  root.append(heading,note);if(hosted)root.append(consentLabel);root.append(label,progress,detail,actions);
   analyze.before(root);
   analyze.removeEventListener('click',callAgent);
   analyze.firstElementChild.textContent='Start durable analysis';
@@ -47,23 +50,24 @@
     else setStatus(s.pauseRequested?'Pause requested; waiting for a saved boundary.':'Omega is processing the message…');
     clearTimeout(timer);
     // Poll briefly after queued/active transitions; the UI never reruns a completed job.
-    if(active)timer=setTimeout(refresh,350);
+    if(active)timer=setTimeout(refresh,hosted?1500:350);
   }
   async function refresh(){if(!jobId)return;try{show(await request(url()));}catch(e){
     if(e.message==='Job not found.'){saveId(null);analyze.disabled=false;message.disabled=false;check.disabled=false;detail.textContent='No saved job found.';}
-    setStatus(e.message,true);}}
+    setStatus(e.message,true);if(hosted&&jobId)timer=setTimeout(refresh,5000);}}
   analyze.addEventListener('click',async()=>{
     if(busy||!message.value.trim()){if(!busy)setStatus('Paste a job message first.',true);return;}
     if(jobId){setStatus('Delete the previous saved job before starting a new analysis.');return;}
+    if(hosted&&!consent.checked){setStatus('Confirm the message is synthetic or fully redacted.',true);return;}
     busy=true;analyze.disabled=true;clearReport();
-    try{const s=await request('/api/omega/jobs',{message:message.value.trim(),pauseAfterExtraction:check.checked});saveId(s.id);show(s);}
+    try{const s=await request('/api/omega/jobs',{message:message.value.trim(),pauseAfterExtraction:check.checked,syntheticConsent:hosted&&consent.checked});saveId(s.id);show(s);}
     catch(e){setStatus(e.message,true);analyze.disabled=false;}
     finally{busy=false;}
   });
   async function act(action){
     if(!jobId||busy)return;busy=true;
     try{
-      if(action==='delete'&&!confirm('Delete this saved local job and checkpoint?'))return;
+      if(action==='delete'&&!confirm(hosted?'Delete this saved job and remote checkpoint?':'Delete this saved local job and checkpoint?'))return;
       const s=await request(url(action),{});
       if(action==='delete'){
         saveId(null);clearReport();setStatus('Saved job deleted.');heading.lastChild.textContent='Ready';
