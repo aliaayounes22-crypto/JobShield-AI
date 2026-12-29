@@ -72,7 +72,26 @@ the saved boundary, new instance resume, unchanged extraction count, and a
 distributed interruption flag test. Tests use a Redis REST contract double
 and fixture Gemini detections where required. The 33 original Python tests
 and one trusted-source JS test passed. The frozen 12 development and eight
-holdout saved results replay identically. The live local Windows Gemini
-recovery proof is documented separately. Docker build, actual Vercel
-Container Runtime availability on the owner's account, real Upstash access,
-and live hosted Gemini recovery have not yet been verified.
+holdout saved results replay identically. The live local Windows Gemini recovery proof is documented separately.
+
+### Live hosted acceptance — December 29, 2026
+
+The project owner deployed the candidate source `32ecb21706a96f33e07989866f813f6b32321fb3` to a separate Vercel Hobby project using Upstash Redis Free. Vercel CLI reported **Ready in 32s**. The owner provided screenshots of the hosted UI at each stage.
+
+- Demo: https://jobshield-omega-candidate.vercel.app/
+- Synthetic Arabic test input: "مطلوب دفع رسوم تسجيل بقيمة 300 جنيه قبل مقابلة العمل."
+- Test selection: **Terminate worker after saved extraction (judge test)**, with the pause option disabled.
+
+| Observed UI result | After forced-interruption test | After Resume |
+| --- | --- | --- |
+| Job ID | ae308bd1… | ae308bd1… (same ID) |
+| Status | Interrupted | Completed |
+| Saved checkpoint | 2 | 4 |
+| Gemini extraction attempts | 1 | 1 |
+| Risk report | Pending | High risk; one high-severity upfront-payment indicator |
+
+The completed report displayed the original Arabic evidence, trusted ILO/FTC guidance, employer verification abstention and recommended safe next steps. The screenshots demonstrate successful hosted interruption/recovery at the saved extraction boundary without a second recorded Gemini extraction. The actual worker-kill implementation was separately exercised by the local adapter tests; the hosted process signal and container identity were not independently inspected in live runtime logs. This is one successful end-to-end hosted acceptance case, not a claim of universal exactly-once execution or a new evaluation score.
+
+A separate local HTTP smoke check with a dummy access code, no provider key and no remote calls passed health/auth, the Evaluation/How it works page sections, and frozen metrics serving (12/12 dev and 8/8 holdout risk labels). Historical evaluation results remain unchanged. Live browser checks of Evaluation, How it works, manual pause and interrupt, and deletion are separate from this observed recovery case; not all have been verified in the hosted environment yet.
+
+The original production project and main branch remain unchanged. No paid plan or card was required for this deployment. Free-tier service limits still apply.
