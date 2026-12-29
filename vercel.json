@@ -1,9 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "flask",
-  "functions": {
-    "vercel_app.py": {
-      "maxDuration": 90
-    }
-  }
+  "framework": "container",
+  "regions": ["fra1"]
 }

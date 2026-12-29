@@ -1,0 +1,13 @@
+.git
+.vercel
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules
+**/__pycache__
+.jobshield-omega
+**/.jobshield-omega
+.venv
+**/.venv
+*.log

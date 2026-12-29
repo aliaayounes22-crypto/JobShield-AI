@@ -129,3 +129,64 @@ test('external REST contract double survives hard worker termination and new pro
   assert.equal(s.status,'completed');assert.equal(s.attempts,1);assert.equal(s.report.risk,'high');
   assert.equal(s.events.filter(e=>e.kind==='workflow.step.started'&&e.node==='extract_indicators').length,1);
 });
+
+test('Vercel request-bound worker: create returns saved job, deliberate SIGKILL at extraction, resume via second instance',async t=>{
+  const db=mockRedis(),store=new CloudStore(db);
+  const mockServer=createServer(async(req,res)=>{
+    try{
+      const chunks=[];for await(const c of req)chunks.push(c);
+      const result=await db.command(...JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({result}));
+    }catch{res.writeHead(500);res.end();}
+  });
+  mockServer.listen(0,'127.0.0.1');await once(mockServer,'listening');t.after(()=>mockServer.close());
+  const url='http://127.0.0.1:'+mockServer.address().port;
+  const fixture=fileURLToPath(new URL('./cloud-fixture-worker.mjs',import.meta.url));
+  const hostname='omega-candidate.example',accessCode='fixture-only-long-password';
+  const children=[],modes=[];
+  function make(override){
+    return createCloudServer({store:new CloudStore(db),hostnames:[hostname,'preview.example'],requestBound:true,requestLimitMs:20000,accessCode,hasKey:()=>true,launchWorker:(id,token,pause,mode)=>{
+      const picked=override||mode;modes.push(picked);
+      const child=spawn(process.execPath,[fixture,url,id,picked,token],{stdio:'ignore'});
+      children.push(child);return child;
+    }});
+  }
+  const first=make(null),second=make('resume');
+  for(const s of [first,second]){s.listen(0,'127.0.0.1');await once(s,'listening');t.after(()=>s.close());}
+  t.after(()=>children.forEach(c=>{if(c.exitCode===null&&c.signalCode===null)c.kill('SIGKILL');}));
+  const auth='Basic '+Buffer.from('judge:'+accessCode).toString('base64');
+  const call=(server,path,{cookie='',data}={})=>new Promise((resolve,reject)=>{
+    const headers={Host:hostname,Origin:'https://'+hostname,Authorization:auth,Cookie:cookie};
+    if(data)headers['Content-Type']='application/json';
+    const req=request({host:'127.0.0.1',port:server.address().port,path,method:data?'POST':'GET',headers},res=>{
+      let s='';res.on('data',c=>s+=c);res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,text:s}));
+    });req.on('error',reject);req.end(data?JSON.stringify(data):undefined);
+  });
+  const page=await call(first,'/');assert.match(page.text,/data-omega-request-bound="true"/);
+  const cookie=page.headers['set-cookie'][0].split(';')[0];
+  const created=await call(first,'/api/omega/jobs',{cookie,data:{message,syntheticConsent:true}});
+  assert.equal(created.status,202);const job=JSON.parse(created.text);assert.equal(job.status,'queued');assert.equal(modes.length,0);
+  const stopped=await call(first,'/api/omega/jobs/'+job.id+'/run',{cookie,data:{interruptAfterExtraction:true}});
+  assert.equal(stopped.status,202);const saved=JSON.parse(stopped.text);
+  assert.equal(saved.status,'interrupted');assert.equal(saved.attempts,1);assert.deepEqual(saved.checkpoint.next,['validate_and_report']);
+  assert.equal(children[0].signalCode,'SIGKILL');
+  const restored=await call(second,'/api/omega/jobs/'+job.id,{cookie});assert.equal(JSON.parse(restored.text).status,'interrupted');
+  const complete=await call(second,'/api/omega/jobs/'+job.id+'/resume',{cookie,data:{}});
+  assert.equal(complete.status,202);const result=JSON.parse(complete.text);
+  assert.equal(result.status,'completed');assert.equal(result.attempts,1);assert.equal(result.report.risk,'high');assert.equal(result.id,job.id);
+  assert.deepEqual(modes,['interrupt','resume']);
+  assert.equal((await store.get(job.id)).events.filter(e=>e.kind==='provider.attempt').length,1);
+});
+
+test('Vercel distributed interruption flag is owner-scoped and reset on resume',async()=>{
+  const db=mockRedis(),a=new CloudStore(db),id=await a.create(message,owner);
+  await a.claim(id);
+  const b=new CloudStore(db);
+  await assert.rejects(b.requestInterrupt(id,other),/Job not found/);
+  await b.requestInterrupt(id,owner);
+  assert.equal((await a.get(id)).interrupt_requested,1);
+  assert.equal((await b.snapshot(id,owner)).interruptRequested,true);
+  await a.release(id,a.token);
+  assert.equal((await b.snapshot(id,owner)).status,'interrupted');
+  await b.claim(id);assert.equal((await b.get(id)).interrupt_requested,0);
+});

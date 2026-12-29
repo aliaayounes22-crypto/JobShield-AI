@@ -47,7 +47,7 @@ export class CloudStore {
     const allowed=await this.command('EVAL',QUOTA,1,this.namespace+':daily:'+now().slice(0,10),this.dailyLimit);
     if(!allowed)throw Error('Daily demo capacity reached.');
     const id=randomUUID(),stamp=now();
-    const row={id,owner,message,input_hash:hash(message),version:WORKFLOW_VERSION,status:'queued',worker:null,leaseUntil:0,pause_requested:0,checkpoint:null,omega_run_id:null,report:null,error:null,created_at:stamp,updated_at:stamp,events:[],journal:[]};
+    const row={id,owner,message,input_hash:hash(message),version:WORKFLOW_VERSION,status:'queued',worker:null,leaseUntil:0,pause_requested:0,interrupt_requested:0,checkpoint:null,omega_run_id:null,report:null,error:null,created_at:stamp,updated_at:stamp,events:[],journal:[]};
     this.record(row,'job.created');
     if(await this.command('SET',this.key(id),JSON.stringify(row),'NX','EX',this.ttl)!=='OK')throw Error('Could not save job.');
     return id;
@@ -58,7 +58,7 @@ export class CloudStore {
       if(row.status==='completed')return row;
       if(this.alive(row))throw Error('Job already running.');
       if(row.events.filter(e=>e.kind==='provider.attempt').length>=5&&!(row.checkpoint&&JSON.parse(row.checkpoint).completedNodeIds.includes('extract_indicators')))throw Error('Retry limit reached.');
-      row.status='running';row.worker=this.token;row.leaseUntil=this.clock()+this.leaseMs;row.pause_requested=0;row.error=null;
+      row.status='running';row.worker=this.token;row.leaseUntil=this.clock()+this.leaseMs;row.pause_requested=0;row.interrupt_requested=0;row.error=null;
       this.record(row,row.checkpoint?'job.resumed':'job.started');
     });
   }
@@ -67,6 +67,11 @@ export class CloudStore {
     if(row.owner!==owner)throw Error('Job not found.');
     if(!this.alive(row))throw Error('No active worker to pause.');
     row.pause_requested=1;this.record(row,'job.pause_requested');
+  });}
+  async requestInterrupt(id,owner){await this.update(id,row=>{
+    if(row.owner!==owner)throw Error('Job not found.');
+    if(!this.alive(row))throw Error('No active worker to interrupt.');
+    if(!row.interrupt_requested){row.interrupt_requested=1;this.record(row,'job.interrupt_requested');}
   });}
   async event(id,kind,node=null,meta={}){
     await this.update(id,row=>{
@@ -84,12 +89,12 @@ export class CloudStore {
   }
   async finish(id,status,{report=null,error=null}={}){
     await this.update(id,row=>{
-      this.owned(row);row.status=status;row.worker=null;row.leaseUntil=0;row.pause_requested=0;row.report=report;row.error=error;this.record(row,'job.'+status);
+      this.owned(row);row.status=status;row.worker=null;row.leaseUntil=0;row.pause_requested=0;row.interrupt_requested=0;row.report=report;row.error=error;this.record(row,'job.'+status);
     });
   }
   async release(id,token){
     await this.update(id,row=>{
-      if(row.status==='running'&&row.worker===token){row.status='interrupted';row.worker=null;row.leaseUntil=0;row.pause_requested=0;this.record(row,'job.interrupted');}
+      if(row.status==='running'&&row.worker===token){row.status='interrupted';row.worker=null;row.leaseUntil=0;row.pause_requested=0;row.interrupt_requested=0;this.record(row,'job.interrupted');}
     });
   }
   async snapshot(id,owner=null){
@@ -97,7 +102,7 @@ export class CloudStore {
     const c=row.checkpoint?JSON.parse(row.checkpoint):null;
     return {id,status:row.status==='running'&&!this.alive(row)?'interrupted':row.status,omegaRunId:row.omega_run_id,
       checkpoint:c?{id:c.id,phase:c.phase,completed:c.completedNodeIds,next:c.nextNodeIds,superstep:c.superstep}:null,
-      report:row.report,error:row.error,pauseRequested:!!row.pause_requested,
+      report:row.report,error:row.error,pauseRequested:!!row.pause_requested,interruptRequested:!!row.interrupt_requested,
       attempts:row.events.filter(e=>e.kind==='provider.attempt').length,events:row.events,createdAt:row.created_at,updatedAt:row.updated_at};
   }
   async remove(id,owner){

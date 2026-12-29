@@ -1,7 +1,7 @@
 // Child process entrypoint: real Omega, real Python validation, durable external journal.
 import { CloudStore } from './cloud-store.mjs';
 import { runJob } from './workflow.mjs';
-const [id,token,pause]=process.argv.slice(2);
+const [id,token,mode]=process.argv.slice(2);
 const store=new CloudStore({token});
 let heartbeatBusy=false;
 const heartbeat=setInterval(async()=>{
@@ -12,6 +12,11 @@ const heartbeat=setInterval(async()=>{
 },15000);
 heartbeat.unref();
 try{
-  await runJob(id,{storeFactory:()=>store,journalStore:store.journal(id),pauseAfterExtraction:pause==='pause'});
+  await runJob(id,{storeFactory:()=>store,journalStore:store.journal(id),pauseAfterExtraction:mode==='pause',afterCheckpoint:async checkpoint=>{
+    // Deliberate, real process termination for the reproducible judge test.
+    // Omega has already persisted the extraction and journal before this hook.
+    if(mode==='interrupt'&&checkpoint.completedNodeIds.includes('extract_indicators'))
+      process.kill(process.pid,'SIGKILL');
+  }});
 }catch{process.exitCode=1;}
 finally{clearInterval(heartbeat);}

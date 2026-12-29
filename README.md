@@ -130,3 +130,7 @@ Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resu
 ### Hosted candidate (not yet validated online)
 
 The separate Render Docker + Upstash Redis candidate stores native Omega checkpoints and the activity journal externally. Local launch remains unchanged. See the [deployment and acceptance-test guide](docs/omega-hosted-candidate.md). Do not change production or submission until live recovery is verified.
+
+### Vercel container candidate
+
+For a card-free path on the owner's existing Vercel Hobby account, this separate candidate uses the documented beta Container Runtime with a request-bound worker and the same external Upstash job store. See [Vercel deployment instructions and acceptance tests](docs/omega-vercel-candidate.md). The original main deployment stays unchanged. Live hosting validation pending.

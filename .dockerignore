@@ -13,3 +13,5 @@
 !web/**
 !reports/
 !reports/public_metrics.json
+
+!Dockerfile.vercel

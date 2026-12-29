@@ -17,7 +17,7 @@ try{
       return {ok:true,value:{indicators:[{category:'upfront_fee',evidence:'دفع رسوم التسجيل قبل المقابلة'}]}};
     }
     return pythonBridge(op,m,d);
-  },beforeReport:async()=>{if(mode==='hang')await new Promise(()=>{});}});
-  if(done.status!=='completed')process.exitCode=1;
+  },pauseAfterExtraction:mode==='pause',afterCheckpoint:async c=>{if(mode==='interrupt'&&c.completedNodeIds.includes('extract_indicators'))process.kill(process.pid,'SIGKILL');},beforeReport:async()=>{if(mode==='hang')await new Promise(()=>{});}});
+  if(!['completed','paused'].includes(done.status))process.exitCode=1;
 }catch{process.exitCode=1;}
 finally{clearInterval(keepAlive);}
