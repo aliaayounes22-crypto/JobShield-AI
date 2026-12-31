@@ -152,6 +152,17 @@ The separate Vercel Hobby deployment uses the beta Container Runtime, the offici
 
 **Observed hosted verification (29 December 2026):** the project owner's screenshots show a synthetic upfront-payment case interrupted at checkpoint 2 and completed after Resume at checkpoint 4, with the same job ID and one recorded extraction attempt before and after. The report displayed high risk and literal Arabic evidence. The public `/healthz` endpoint returned OK on 31 December. Local tests exercise actual process kill/restart using fixtures; hosted worker PID/signal and container identity were not independently inspected.
 
-**Remaining live acceptance:** ordinary Pause → refresh → Resume, manual Interrupt worker → Resume, Delete saved job, fresh synthetic high/medium/low cases, and independent judge login. No claim that these have all passed until the authenticated live tests are complete. See [Vercel deployment, verification and acceptance tests](docs/omega-vercel-candidate.md).
+**Independent authenticated live acceptance (31 December 2026):**
+
+| Check | Result |
+| --- | --- |
+| Judge authentication and unauthorized access | Passed: valid private credentials returned HTTP 200; no credentials returned 401. |
+| Ordinary pause and resume | Passed: checkpoint 2 → 4, same job ID, one extraction attempt before and after. A fresh authenticated connection using the same session restored the paused state. |
+| Forced interruption at saved extraction and Resume | Passed independently: Interrupted at checkpoint 2 → Completed at checkpoint 4, same job, one extraction attempt. |
+| Delete and recovery rejection | Passed: delete returned 200; subsequent read and Resume returned 404. |
+| New synthetic high, medium and low cases | Passed: all three returned the expected classification with literal supporting evidence where applicable and employer verification `not_verified`. |
+| Manual interrupt during active execution | Not yet confirmed live: multiple timed requests returned `No active worker to interrupt` or missed the running window. Local distributed interruption tests passed; the independently verified forced-interruption path is reproducible. |
+
+The authenticated tests directly exercised the HTTPS routes used by the deployed UI; the reload-equivalent check used a fresh HTTP connection with the same isolated session, not a separate browser DOM test. These small smoke tests are not an accuracy benchmark. See [detailed verification and remaining acceptance](docs/omega-vercel-candidate.md).
 
 The original main deployment and current submission remain unchanged. Free-tier usage limits apply.
