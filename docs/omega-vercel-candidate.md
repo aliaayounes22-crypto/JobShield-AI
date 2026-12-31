@@ -92,6 +92,28 @@ The project owner deployed the candidate source `32ecb21706a96f33e07989866f813f6
 
 The completed report displayed the original Arabic evidence, trusted ILO/FTC guidance, employer verification abstention and recommended safe next steps. The screenshots demonstrate successful hosted interruption/recovery at the saved extraction boundary without a second recorded Gemini extraction. The actual worker-kill implementation was separately exercised by the local adapter tests; the hosted process signal and container identity were not independently inspected in live runtime logs. This is one successful end-to-end hosted acceptance case, not a claim of universal exactly-once execution or a new evaluation score.
 
-A separate local HTTP smoke check with a dummy access code, no provider key and no remote calls passed health/auth, the Evaluation/How it works page sections, and frozen metrics serving (12/12 dev and 8/8 holdout risk labels). Historical evaluation results remain unchanged. Live browser checks of Evaluation, How it works, manual pause and interrupt, and deletion are separate from this observed recovery case; not all have been verified in the hosted environment yet.
+A separate local HTTP smoke check with a dummy access code, no provider key and no remote calls passed health/auth, the Evaluation/How it works page sections, and frozen metrics serving (12/12 dev and 8/8 holdout risk labels). Historical evaluation results remain unchanged. The project owner's additional hosted screenshots show the Evaluation and How it works pages rendered successfully. Live ordinary pause/resume, manual interrupt/resume, deletion, fresh synthetic risk cases, and independent judge login are separate acceptance checks and remain pending.
 
 The original production project and main branch remain unchanged. No paid plan or card was required for this deployment. Free-tier service limits still apply.
+
+### Independent public repository verification — December 31, 2026
+
+A clean local copy of the public `feature/omega-vercel-candidate` snapshot at `5bb89608538936561f451ab18abae9b231b77639` was checked against all 76 Git blob hashes. Fresh `npm ci --prefix omega` succeeded. Pinned Omega SDK and memory packages were version 1.7.0. The following tests passed:
+
+| Test suite | Passed |
+| --- | ---: |
+| `python -m unittest -v` | 33/33 |
+| `node --test test_trusted_sources.js` | 1/1 |
+| `npm test --prefix omega` | 18/18 |
+| **Total** | **52/52** |
+
+Twenty saved development/holdout reports replayed identically. Tests use fixture detections and a Redis REST contract double as described above; no claim of a fresh live model accuracy score or independent Docker build. The public hosted `/healthz` response was `{"ok":true}`. Protected application routes require the candidate judge credentials. Full authenticated live acceptance remains pending.
+
+### Remaining acceptance checklist
+
+- [ ] Ordinary Pause, refresh, Resume; same job ID, checkpoint 2 to 4, one recorded extraction.
+- [ ] Manual Interrupt worker during execution, then Resume; verify the same job completes, allowing another attempt only when the extraction was not saved.
+- [ ] Delete a test job and verify it cannot be resumed after reload.
+- [ ] Run new synthetic high-, medium-, and low-risk inputs not in the fixed benchmark; review literal evidence and verification abstention.
+- [ ] Verify candidate judge login privately and prepare the updated demo video and presentation links.
+- [ ] Approve submission change after the acceptance checks; leave main and previous submission untouched until then.
