@@ -92,7 +92,7 @@ The project owner deployed the candidate source `32ecb21706a96f33e07989866f813f6
 
 The completed report displayed the original Arabic evidence, trusted ILO/FTC guidance, employer verification abstention and recommended safe next steps. The screenshots demonstrate successful hosted interruption/recovery at the saved extraction boundary without a second recorded Gemini extraction. The actual worker-kill implementation was separately exercised by the local adapter tests; the hosted process signal and container identity were not independently inspected in live runtime logs. This is one successful end-to-end hosted acceptance case, not a claim of universal exactly-once execution or a new evaluation score.
 
-A separate local HTTP smoke check with a dummy access code, no provider key and no remote calls passed health/auth, the Evaluation/How it works page sections, and frozen metrics serving (12/12 dev and 8/8 holdout risk labels). Historical evaluation results remain unchanged. The project owner's additional hosted screenshots show the Evaluation and How it works pages rendered successfully. Live ordinary pause/resume, manual interrupt/resume, deletion, fresh synthetic risk cases, and independent judge login are separate acceptance checks and remain pending.
+A separate local HTTP smoke check with a dummy access code, no provider key and no remote calls passed health/auth, the Evaluation/How it works page sections, and frozen metrics serving (12/12 dev and 8/8 holdout risk labels). Historical evaluation results remain unchanged. The project owner's additional hosted screenshots show the Evaluation and How it works pages rendered successfully. The independently authenticated acceptance run below subsequently exercised ordinary pause/resume, deletion, fresh synthetic risk cases, judge login and the forced interruption path. The live manual interrupt control remains unconfirmed.
 
 The original production project and main branch remain unchanged. No paid plan or card was required for this deployment. Free-tier service limits still apply.
 
@@ -107,13 +107,49 @@ A clean local copy of the public `feature/omega-vercel-candidate` snapshot at `5
 | `npm test --prefix omega` | 18/18 |
 | **Total** | **52/52** |
 
-Twenty saved development/holdout reports replayed identically. Tests use fixture detections and a Redis REST contract double as described above; no claim of a fresh live model accuracy score or independent Docker build. The public hosted `/healthz` response was `{"ok":true}`. Protected application routes require the candidate judge credentials. Full authenticated live acceptance remains pending.
+Twenty saved development/holdout reports replayed identically. Tests use fixture detections and a Redis REST contract double as described above; no claim of a fresh live model accuracy score or independent Docker build. The public hosted `/healthz` response was `{"ok":true}`. Protected application routes require the candidate judge credentials. See the subsequent live acceptance run below.
 
-### Remaining acceptance checklist
+### Independent authenticated live acceptance — December 31, 2026
 
-- [ ] Ordinary Pause, refresh, Resume; same job ID, checkpoint 2 to 4, one recorded extraction.
-- [ ] Manual Interrupt worker during execution, then Resume; verify the same job completes, allowing another attempt only when the extraction was not saved.
-- [ ] Delete a test job and verify it cannot be resumed after reload.
-- [ ] Run new synthetic high-, medium-, and low-risk inputs not in the fixed benchmark; review literal evidence and verification abstention.
-- [ ] Verify candidate judge login privately and prepare the updated demo video and presentation links.
-- [ ] Approve submission change after the acceptance checks; leave main and previous submission untouched until then.
+An owner-authorized independent test runner exercised the actual protected HTTPS API of the Vercel candidate, using the same routes as the UI. No credentials, cookies or full job identifiers are included in this public report. This was not a browser DOM test or direct inspection of Vercel process logs.
+
+| Check | Result |
+| --- | --- |
+| Unauthenticated root versus valid judge login | HTTP 401 versus 200 |
+| Hosted provider status and evaluation endpoint | Provider configured, remote Omega mode; metrics HTTP 200 |
+| Ordinary pause | Paused, checkpoint 2, 1 extraction attempt |
+| Restore paused job via fresh HTTPS connection and the same session | Same job and checkpoint; separate session returned 404 |
+| Resume after ordinary pause | Completed, checkpoint 4, same job, 1 extraction attempt |
+| Forced interruption at saved extraction | Interrupted, checkpoint 2, 1 extraction attempt; server events show job interrupted |
+| Resume after forced interruption | Completed, checkpoint 4, same job, 1 extraction attempt; server events show job resumed and completed |
+| Delete of newly created synthetic jobs | HTTP 200; subsequent GET and Resume both HTTP 404 |
+
+The forced-recovery case independently repeats the earlier owner-supplied screenshot demonstration. The actual hosted PID/signal and container identity were not inspected. Live results support recovery at a saved boundary, not a universal exactly-once guarantee.
+
+#### Fresh synthetic smoke cases
+
+| New scenario | Expected | Observed | Evidence and verification |
+| --- | --- | --- | --- |
+| Refundable EGP 450 processing fee to reserve an interview | High | High | Literal upfront-fee quote; employer not verified |
+| EGP 80,000 weekly for an hour of typing, skills not required, employer/job details withheld | Medium | Medium | Literal unrealistic-pay and missing-detail quotes; employer not verified |
+| Junior inventory analyst with duties, requirements, realistic salary range and official careers application | Low | Low | No indicators; employer not verified |
+| Separate Arabic synthetic forced-recovery input requesting an EGP 625 activation fee before employment interview | High | High | Literal fee quote; employer not verified |
+
+These are new, live smoke cases outside the frozen benchmark, not a new accuracy estimate. All new synthetic jobs created by the runner were cleaned up; no existing owner jobs were accessed or deleted.
+
+#### Remaining live control limitation
+
+The **manual Interrupt worker** control did not yield an observed live interruption. Multiple authenticated timed requests received HTTP 400 `No active worker to interrupt.` Some polls saw the queued job; later polls saw completion. Measured server event intervals for two diagnostic runs were approximately 3.73 seconds and 1.61 seconds between job start and completion. The request-bound worker finished before the live test observed an active interruptible window. This is an inconclusive control test, not evidence that the manual interrupt implementation is broken or a claim that it passed. The local distributed-interrupt test passed, and the live deterministic forced-termination control independently demonstrated actual recovery.
+
+### Acceptance checklist
+
+- [x] Valid judge login accepted; unauthenticated access rejected.
+- [x] Live ordinary Pause, fresh connection with same session, Resume; same job, checkpoint 2 to 4, attempts 1 to 1.
+- [x] Live forced interruption at saved checkpoint, Resume; same job, checkpoint 2 to 4, attempts 1 to 1.
+- [x] Delete new synthetic jobs; GET and Resume return 404.
+- [x] Fresh synthetic high-, medium-, and low-risk smoke cases, plus independent Arabic forced-recovery case.
+- [ ] Live manual Interrupt worker during active execution and Resume.
+- [ ] Prepare the updated demo video and presentation submission links.
+- [ ] Approve final acceptance before replacing the previous submission or merging into main.
+
+No application code, deployed runtime, original main branch or existing submission was changed during this verification.
