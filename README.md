@@ -4,9 +4,11 @@
 
 ## Live Demo (Vercel)
 
-**Primary deployment:** Vercel — [Open JobShield AI](https://jobshield-ai-liart.vercel.app/).
+**Omega Track 1 candidate:** [Open the durable Vercel demo](https://jobshield-omega-candidate.vercel.app/) — this branch (`feature/omega-vercel-candidate`).
 
-The hosted demo is access-protected. Judge login credentials will be provided privately to the judging committee. Passwords and API keys are not published in this repository. The Gemini API key remains server-side.
+**Original deployment (unchanged):** [JobShield AI](https://jobshield-ai-liart.vercel.app/) — `main`. The candidate is isolated from the original project and submission.
+
+The hosted demo is access-protected. Sign in as `judge` using the candidate demo password supplied privately with the submission. Use only synthetic or fully redacted inputs. Judge login credentials will be provided privately to the judging committee. Passwords and API keys are not published in this repository. The Gemini API key remains server-side.
 
 ## Problem
 
@@ -87,10 +89,17 @@ It requests Future AGI credentials and a Gemini key privately and creates nested
 
 ## Tests
 
+From the candidate branch root, using Node.js >=22.18 and Python 3.12+:
+
 ```bash
+npm ci --prefix omega
 python -m unittest -v
+node --test test_trusted_sources.js
+npm test --prefix omega
 python evaluate.py
 ```
+
+On 31 December 2026 a fresh verification of the public candidate snapshot (76/76 Git blob hashes matched) installed pinned dependencies and passed **52/52 tests**: 33 Python, 1 trusted-source JavaScript and 18 Omega tests. The 20 frozen saved predictions replayed identically. Automated tests use fixture detections and a Redis REST contract double where needed; they do not constitute a fresh live Gemini accuracy result or independent Docker build.
 
 Unit tests cover the baseline and structured LLM output validation. The owner also verified all three live UI smoke examples (high, medium, low) and the evaluation page. The agent and normalized holdout files are preserved byte-for-byte.
 
@@ -114,7 +123,7 @@ Unit tests cover the baseline and structured LLM output validation. The owner al
 
 The submitted text is sent to Gemini. Remove names, contact details, account numbers, passwords and sensitive recruitment information before use. Do not commit API keys or credentials. The local app does not intentionally persist user submissions. External employers, links and job listings are not validated. This is an educational risk-assessment prototype, not proof of fraud or professional verification.
 
-## Experimental Omega durable execution (Track 1 candidate)
+## Omega durable execution (Track 1 candidate)
 
 A separate local prototype uses **Future AGI Omega** to checkpoint and resume the same recruitment analysis through the frozen Gemini + Python functions. The original website and benchmark remain unchanged.
 
@@ -125,12 +134,24 @@ npm ci --prefix omega
 python omega/launch_local.py
 ```
 
-Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; a live Gemini recovery test on Windows has also completed after a full local server restart (same job ID, one extraction attempt). Hosted deployment validation is still pending. See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).
+Visit http://127.0.0.1:8766 and use the checkpoint, pause, interruption and resume controls. This preview is local-only. The test suite includes actual process-kill/restart recovery with test-provider fixtures, plus replay of the saved benchmark outputs; a live Gemini recovery test on Windows has also completed after a full local server restart (same job ID, one extraction attempt). See [Omega implementation, reproduction and limitations](docs/omega-workflow.md).
 
-### Hosted candidate (not yet validated online)
+### Optional Render candidate (not deployed)
 
-The separate Render Docker + Upstash Redis candidate stores native Omega checkpoints and the activity journal externally. Local launch remains unchanged. See the [deployment and acceptance-test guide](docs/omega-hosted-candidate.md). Do not change production or submission until live recovery is verified.
+The separate Render Docker + Upstash Redis candidate stores native Omega checkpoints and the activity journal externally. Local launch remains unchanged. See the [deployment and acceptance-test guide](docs/omega-hosted-candidate.md). Do not use a paid plan or require a card.
 
-### Vercel container candidate
+### Vercel hosted candidate — verified recovery case
 
-For a card-free path on the owner's existing Vercel Hobby account, this separate candidate uses the documented beta Container Runtime with a request-bound worker and the same external Upstash job store. See [Vercel deployment instructions and acceptance tests](docs/omega-vercel-candidate.md). The original main deployment stays unchanged. Live hosting validation pending.
+The separate Vercel Hobby deployment uses the beta Container Runtime, the official pinned Omega SDK and Upstash Redis REST storage. A request-bound worker saves its journal/checkpoint remotely; Resume restores the same saved job. A provider call interrupted before the extraction is saved can run again.
+
+**Judge demonstration:**
+1. Sign in at the [Omega candidate](https://jobshield-omega-candidate.vercel.app/) using the credentials provided privately.
+2. Paste a new synthetic message and confirm the redaction checkbox.
+3. Enable **Pause after extraction** to pause at checkpoint 2; use **Resume** to continue. Alternatively, enable **Terminate worker after saved extraction (judge test)** to demonstrate a hard interruption and recovery at that saved boundary.
+4. Observe the same job ID, the checkpoint progression, the recorded extraction attempt count and the final risk report. Saved jobs expire after 24 hours or can be explicitly deleted.
+
+**Observed hosted verification (29 December 2026):** the project owner's screenshots show a synthetic upfront-payment case interrupted at checkpoint 2 and completed after Resume at checkpoint 4, with the same job ID and one recorded extraction attempt before and after. The report displayed high risk and literal Arabic evidence. The public `/healthz` endpoint returned OK on 31 December. Local tests exercise actual process kill/restart using fixtures; hosted worker PID/signal and container identity were not independently inspected.
+
+**Remaining live acceptance:** ordinary Pause → refresh → Resume, manual Interrupt worker → Resume, Delete saved job, fresh synthetic high/medium/low cases, and independent judge login. No claim that these have all passed until the authenticated live tests are complete. See [Vercel deployment, verification and acceptance tests](docs/omega-vercel-candidate.md).
+
+The original main deployment and current submission remain unchanged. Free-tier usage limits apply.
